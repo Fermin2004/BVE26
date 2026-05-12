@@ -1,0 +1,576 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+:root {
+    /*Estilo*/
+    --color-subrayado-titulo: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0,0,0,0.8) 50%, rgba(0,0,0,0) 100%); /*.titleStyle::after*/
+    --color-blanco: white; /*.estiloBoton, .sidebarItem, .tablaTransferencias th, .tablaMensajes th*/
+    --color-letra: black; /*html, h1, p*/
+    --color-fondo: white; /*.mainBody*/
+
+    /*Botones*/
+    --color-boton: #17b59d; /*.estiloBoton table td::before*/
+    --color-boton-hover: #17a28d; /*.estiloBoton:hover .menuMobile a:hover .sidebarItem:hover*/
+    --color-boton-disabled: #acded6; /*.estiloBoton:disabled*/
+
+    /*Sidebar y sliders*/
+    --color-sidebar: rgb(23, 181, 157, 0.7); /*.sidebar*/
+    --color-sombra-sidebars: 3px 3px 10px 3px #ccc; /*.sidebar .menuMobile*/
+    --color-menuMobile: rgba(23, 174, 151, 0.9); /*.menuMobile*/
+    --color-sombra-enlace-menuMobile: 0 1px 2px rgba(0,0,0,0.1); /*.menuMobile a*/
+    --color-slider: #ccc; /*.slider*/
+    --color-slider-checked: #2196F3; /*input:checked + .slider  input:focus + .slider*/
+
+    /*Tablas, columnas, y celdas*/
+    --color-columnas: #1DDBBF; /*.tablaTransferencias th .tablaMensajes th*/
+    --color-celdas: transparent; /*.tablaTransferencias td .tablaMensajes td*/
+    --color-celdas-impares: #88d5ca; /*.tablaTransferencias tr:nth-child(odd)*/
+    --color-filas: 1px solid rgba(23, 181, 157, 0.2); /*.tablaTransferencias tr*/
+    --color-elemento-tarjeta: lightblue; /*.tarjetaItem*/
+
+    /*Header*/
+    --color-header: rgb(29, 219, 191, 0.7); /*.header*/
+    --color-borde-header: rgba(255, 255, 255, 0.3); /*.header .sidebar*/
+    --color-sombra-header: 0 4px 30px rgba(0, 0, 0, 0.1); /*.header*/
+}
+
+[data-theme="dark"] {
+    --color-header: rgba(47, 47, 47, 0.7);
+    --color-sombra-header: 0 4px 30px rgba(255, 255, 255, 0.1);
+    --color-sidebar: rgba(47, 47, 47, 0.7);
+    --color-sombra-sidebars: 3px 3px 10px 3px rgba(255, 255, 255, 0.1);
+    --color-menuMobile: rgba(47, 47, 47, 0.9);
+    --color-sombra-enlace-menuMobile: 0 1px 2px rgba(255, 255, 255, 0.1);
+    --color-fondo: #121212;
+    --color-letra: #E0E0E0;
+    --color-subrayado-titulo: linear-gradient(to right, rgba(224, 224, 224, 0) 0%, rgba(224, 224, 224, 0.8) 50%, rgba(224, 224, 224, 0) 100%); /*.titleStyle::after*/
+    --color-boton: #0c6356;
+    --color-boton-hover: #083c34;
+    --color-boton-disabled: #0b5348;
+    --color-columnas: #0d5449;
+    --color-celdas: #0f8b79;
+    --color-celdas-impares: #0b6759;
+    --color-elemento-tarjeta: rgb(82, 104, 112);
+}
+
+html, body {
+    background-color: var(--color-fondo);
+}
+
+html, body, .pageBody, .mainBody, .sidebar {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+html, h1, p, label {
+    color: var(--color-letra);
+}
+
+.header { /*Todo el header de arriba*/
+    max-width: 100%;
+    width: 100%;
+    height: 80px;
+    min-height: 40px;
+    display: flex;
+    justify-content: center;
+    position: fixed; 
+    top:0;
+    z-index: 1000;
+    background: var(--color-header);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-borde-header);
+    box-shadow: var(--color-sombra-header);
+}
+
+.headerLogo { /*Parte del header con el logo*/
+    width: 60%;
+    height: 100%;
+}
+
+.headerName { /*Parte del header con el nombre del usuario*/
+    width: 20%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.headerLog { /*Parte del usuario con la opción de logout*/
+    width: 20%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menuMobile {
+    display: none !important;
+}
+
+.estiloBoton {
+    background-color: var(--color-boton);
+    text-decoration: none;
+    color: var(--color-blanco);
+    border-radius: 15px;
+    padding: 10px;
+    border: 1px black;
+    position: relative;
+}
+
+.estiloBoton:hover {
+    background-color: var(--color-boton-hover); 
+}
+
+.estiloBoton:active {
+    bottom: -1px;
+}
+
+.estiloBoton:disabled {
+    background-color: var(--color-boton-disabled);
+    bottom: 0;
+}
+
+.pageBody { /*Resto de la página, el contenido de la página, vamos*/
+    /* min-height: calc(100vh - 80px);
+    height: auto;
+    width: 100%;
+    display: flex;
+    padding-top: 80px;
+    background-color: var(--color-fondo); */
+
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    padding-top: 80px;
+    background-color: var(--color-fondo);
+}
+
+.sidebar { /*Barra lateral izquierda*/
+    width: 100px;
+    /* height: 84%; */
+    top: 90px;
+    bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 25px;
+    /* background-color: #17b59d; */
+    /* margin-top: 15px; */
+    margin-left: 10px;
+    box-shadow: var(--color-sombra-sidebars);
+    transition: width 0.3s ease;
+    position: fixed; /*absolute*/
+    z-index: 999;
+    overflow-y: auto;
+    background: var(--color-sidebar);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-borde-header);
+}
+
+.sidebar:hover { /*Al pasar el ratón sobre la barra lateral*/
+    width: 200px;
+}
+
+.sidebar:hover span { /*Cuando se pase el ratón sobre la barra, esto se aplica a los spans*/
+    width: 100px;
+    opacity: 1;
+    margin-left: 10px;
+}
+
+.sidebarItem { /*Elementos de la barra lateral*/
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    position: relative;
+}
+
+.sidebarItem img { /*Imágenes de la barra lateral*/
+    width: 40px;
+}
+
+.sidebarItem span { /*Texto de la barra lateral*/
+    width: 0;
+    opacity: 0;
+    transition: width 0.3s, opacity 0.3s;
+    overflow: hidden;
+}
+
+.sidebarItem:hover { /*Al pasar el ratón por encima de un elemento de la barra lateral*/
+    background-color: var(--color-boton-hover);
+    color: var(--color-blanco);
+}
+
+.sidebarItem:active {
+    transform: translateY(1px);
+}
+
+.mainBody { /*Contenido de la página, a la derecha de la barra*/
+    height: 100%;
+    flex-grow: 1;
+    padding: 20px;
+    padding-left: 50px;
+    margin-left: 100px;
+}
+
+.titleStyle { /*Estilo que se le da a los títulos de sección*/
+    font-family: 'Book Antiqua';
+    margin-bottom: 10px;
+    position: relative;
+    padding-bottom: 10px;
+    font-size: 50px;
+    display: inline-block;
+}
+
+.titleStyle::after { /*Subrayado bonito bajo los títulos*/
+    content: '';
+    position: absolute;
+    width: calc(100% + 60px);
+    left: -30px;
+    bottom: 0;
+    height: 4px; 
+    background: var(--color-subrayado-titulo);
+}
+
+/* Switch toggle sacado de W3schools */
+.switch { 
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-slider);
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: var(--color-blanco);
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--color-slider-checked);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--color-slider-checked);
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.datosUsuarioItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 50%;
+    min-width: 300px;
+    /* background-color: aqua; */
+}
+
+.editarUsuarioItem {
+    display: flex;
+    flex-direction: column;
+    width: 100px;
+    margin-bottom: 5px;
+}
+
+.tarjetaItem {
+    display: flex;
+    margin-bottom: 20px;
+    background-color: var(--color-elemento-tarjeta);
+}
+
+.separador {
+    /* position: absolute; */
+    left: 50%;
+    background-color: black;
+    height: 300px;
+    border-left: 6px solid green;
+}
+
+.estiloCuerpoTabla {
+    display: flex;
+}
+
+.tablaTransferencias {
+    border-radius: 15px;
+    width: 85%;
+    text-align: center;
+    table-layout: fixed;
+    overflow: hidden;
+    border-spacing: 0;
+    color: var(--color-letra);
+}
+
+.estiloCuerpo {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+}
+
+.estiloTabla {
+    width: 70%;
+    margin-bottom: 40px;
+}
+
+.tablaTransferencias th, td{
+    padding: 10px;
+}
+
+.tablaTransferencias td {
+    border: var(--color-celdas);
+    background-color: transparent;
+    overflow: hidden;
+}
+
+.tablaTransferencias th {
+    background-color: var(--color-columnas);
+    color: var(--color-blanco);
+}
+
+.tablaTransferencias tr:nth-child(even) {
+    background-color: var(--color-celdas);
+}
+
+.tablaTransferencias tr:nth-child(odd) {
+    background-color: var(--color-celdas-impares);
+}
+
+.tablaMensajes {
+    border-radius: 15px;
+    width: 85%;
+    text-align: center;
+    table-layout: fixed;
+    overflow: hidden;
+    border-spacing: 0;
+    color: var(--color-letra);
+}
+
+.tablaMensajes th {
+    background-color: var(--color-columnas);
+    color: var(--color-blanco);
+}
+
+.tablaMensajes td {
+    border: var(--color-celdas);
+}
+
+.tablaMensajes th, td {
+    padding: 10px;
+}
+
+@media (max-width: 1005px) {
+    .estiloCuerpoTabla {
+        flex-direction: column;
+    }
+
+    .tablaTransferencias {
+        width: 100%;
+    }
+
+    .estiloCuerpo {
+        width: 100%;
+    }
+
+    .estiloTabla {
+        width: 100%
+    }
+
+    .estiloBotonLogout {
+        font-size: 0;
+    }
+
+    .estiloBotonLogout::after {
+        content: "";
+        display: block;
+        background-image: url('../images/logout.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        width: 20px;
+        height: 20px;
+    }
+
+    .tarjetaItem {
+        flex-direction: column;
+    }
+
+    .tablaMensajes {
+        width: 100%;
+        color: var(--color-letra);
+    }
+}
+
+@media (max-width: 598px) {
+    .botonIntro {
+        display: none;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 461px) {
+    .estiloCuerpo {
+        align-items: center;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .mainBody {
+        margin-left: 0px;
+        padding-left: 10px;
+    }
+
+    .headerName {
+        font-size: 0;
+    }
+
+    .headerName::after {
+        content: "";
+        display: block;
+        background-image: url('../images/hamburger.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+        width: 35px;
+        height: 35px;
+        cursor: pointer;
+    }
+
+    .menuMobile {
+        opacity: 0;
+        visibility: hidden;
+        /* transform: translateY(-20px);
+        transition: all 0.4 ease; */
+        display: flex !important;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 0;
+        z-index: 1000;
+        box-shadow: var(--color-sombra-sidebars);
+        background: var(--color-menuMobile);
+    }
+
+    .menuMobile a {
+        color: var(--color-blanco);
+        text-decoration: none;
+        padding: 10px 20px;
+        font-size: 17px;
+        position: relative;
+        display: block;
+        width: 100%;
+        text-shadow: var(--color-sombra-enlace-menuMobile);
+        font-weight: 500;
+    }
+
+    .menuMobile a:hover {
+        background-color: var(--color-boton-hover);
+    }
+
+    .menuMobile a:active {
+        bottom: -1px;
+    }
+
+    .menuMobile.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* .botonIntro {
+        display: none;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+    } */
+
+    .tarjetaItem {
+        text-align: center;
+    }
+
+    .tablaTransferencias th, thead {
+        display: none !important;
+        visibility: hidden;
+        opacity: 0;
+        height: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    .tablaTransferencias tr {
+        display: block;
+        margin-bottom: 15px;
+        border: var(--color-filas);
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .tablaTransferencias td {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        border: none !important;
+        text-align: right;
+    }
+
+    table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: var(--color-letra);
+        margin-right: 10px;
+        text-align: left;
+    }
+}
